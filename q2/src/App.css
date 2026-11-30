@@ -1,0 +1,84 @@
+:root {
+  --primary: #1e3a8a;
+  --accent: #2563eb;
+  --accent-dark: #1d4ed8;
+  --highlight: #dbeafe;
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #1f2937;
+  --border: #cbd5e1;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+main {
+  max-width: 720px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(30, 58, 138, 0.15);
+  font-family: Arial, sans-serif;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  color: var(--primary);
+}
+
+main > p {
+  margin: 0 0 1.5rem;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+th {
+  background: var(--primary);
+  color: #fff;
+  text-align: left;
+  padding: 0.75rem;
+}
+
+td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+tr.borrowed,
+tr.borrowed:hover {
+  background: var(--highlight);
+  font-weight: bold;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: var(--accent-dark);
+}
+
+tr.borrowed button {
+  background: var(--primary);
+}
