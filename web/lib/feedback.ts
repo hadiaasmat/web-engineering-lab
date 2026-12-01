@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 export interface Feedback {
@@ -17,8 +17,19 @@ export async function getFeedback(): Promise<Feedback[]> {
   }
 }
 
-export async function addFeedback(name: string, message: string): Promise<void> {
-  const all = await getFeedback();
-  all.push({ id: Date.now(), name, message });
-  await writeFile(file, JSON.stringify(all, null, 2));
+// Writes are queued one after another, so two requests can't overwrite each other.
+let writeQueue: Promise<unknown> = Promise.resolve();
+
+export function addFeedback(name: string, message: string): Promise<Feedback> {
+  const job = writeQueue.then(async () => {
+    const all = await getFeedback();
+    const highest = all.reduce((max, item) => Math.max(max, item.id), 0);
+    const item: Feedback = { id: Math.max(Date.now(), highest + 1), name, message };
+    all.push(item);
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, JSON.stringify(all, null, 2));
+    return item;
+  });
+  writeQueue = job.catch(() => undefined);
+  return job;
 }
