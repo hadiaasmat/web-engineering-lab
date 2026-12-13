@@ -1,7 +1,8 @@
 import { getSlots } from "@/lib/slots";
-import BookButton from "./BookButton";                   // NEW 1
+import BookButton from "./BookButton";
 
 export const metadata = { title: "Office Hours" };
+export const dynamic = "force-dynamic";
 
 export default async function OfficeHoursPage() {
   const slots = await getSlots();
@@ -17,19 +18,23 @@ export default async function OfficeHoursPage() {
             <th scope="col">Day</th>
             <th scope="col">Time</th>
             <th scope="col">Location</th>
-            <th scope="col">Book</th>                    {/* NEW 2 */}
+            <th scope="col">Seats left</th>
+            <th scope="col">Book</th>
           </tr>
         </thead>
         <tbody>
           {slots.map((slot) => (
-            <tr key={slot.day}>
+            <tr key={slot.id}>
               <th scope="row">{slot.day}</th>
               <td>
                 <time dateTime={slot.start}>{slot.start}</time>–
                 <time dateTime={slot.end}>{slot.end}</time>
               </td>
               <td>{slot.room}</td>
-              <td>                                       {/* NEW 3 */}
+              <td>
+                {slot.capacity - slot.bookings.length} of {slot.capacity}
+              </td>
+              <td>
                 <BookButton day={slot.day} />
               </td>
             </tr>
